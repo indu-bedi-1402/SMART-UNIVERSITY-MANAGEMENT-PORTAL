@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusIQ — University Analytics Portal</title>
+  <meta name="description" content="University Portal with AI-powered analytics chatbot for senior management. Track students, fees, courses, attendance and applications.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-text">CampusIQ</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#stats">Dashboard</a></li>
+        <li><a href="#complaint">Complaint</a></li>
+        <li><a href="chatbot.html" class="nav-cta">🤖 AI Chatbot</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 AI-Powered University Analytics</div>
+      <h1>Smart University<br><span class="gradient-text">Management Portal</span></h1>
+      <p>Track students, courses, fees, attendance and applications — all in one place. Ask our AI chatbot any question and get instant insights with charts.</p>
+      <div class="hero-btns">
+        <a href="chatbot.html" class="btn btn-primary" id="launchChatbot">
+          <span>🤖</span> Launch AI Chatbot
+        </a>
+        <a href="#features" class="btn btn-outline">
+          <span>📊</span> Explore Features
+        </a>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="heroStudents">220+</span>
+          <span class="hero-stat-label">Students</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">12</span>
+          <span class="hero-stat-label">Courses</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">4</span>
+          <span class="hero-stat-label">Departments</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">AI</span>
+          <span class="hero-stat-label">Chatbot</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Powerful <span class="gradient-text">Features</span></h2>
+        <p>Everything a senior manager needs to analyze university data</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Fee Analytics</h3>
+          <p>Track paid, unpaid, and partial fee payments. Monitor scholarship distribution and total revenue collection.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍🎓</div>
+          <h3>Student Demographics</h3>
+          <p>Analyze urban vs rural distribution, gender ratio, state-wise count, and distance analysis of students.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Course Demand</h3>
+          <p>Find most and least popular courses, enrollment stats, seat utilization and department-wise breakdowns.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Attendance Tracking</h3>
+          <p>Identify low attendance students, view month-wise trends, and monitor overall attendance rates.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Application Status</h3>
+          <p>Track approved, pending, and rejected applications. View course-wise application breakdowns.</p>
+        </div>
+        <div class="feature-card featured">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Chatbot</h3>
+          <p>Ask questions in natural language and get instant answers with beautiful interactive charts. No SQL needed!</p>
+          <a href="chatbot.html" class="feature-link">Try Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Stats Dashboard -->
+  <section id="stats" class="stats-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Live <span class="gradient-text">Dashboard</span></h2>
+        <p>Real-time university statistics at a glance</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">👨‍🎓</div>
+          <div class="stat-info">
+            <span class="stat-number" id="statStudents">220</span>
+            <span class="stat-label">Total Students</span>
+          </div>
+        </div>
+        <div class="stat-card stat-purple">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <span class="stat-number">12</span>
+            <span class="stat-label">Active Courses</span>
+          </div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <span class="stat-number" id="statPaid">—</span>
+            <span class="stat-label">Fees Fully Paid</span>
+          </div>
+        </div>
+        <div class="stat-card stat-red">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-info">
+            <span class="stat-number" id="statUnpaid">—</span>
+            <span class="stat-label">Fees Pending</span>
+          </div>
+        </div>
+        <div class="stat-card stat-orange">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <span class="stat-number" id="statScholar">—</span>
+            <span class="stat-label">Scholarships Given</span>
+          </div>
+        </div>
+        <div class="stat-card stat-pink">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <span class="stat-number" id="statAttendance">—%</span>
+            <span class="stat-label">Avg Attendance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complaint Section -->
+  <section id="complaint" class="complaint-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Submit a <span class="gradient-text">Complaint</span></h2>
+        <p>Raise and track university issues easily</p>
+      </div>
+      <div class="complaint-wrapper">
+        <form id="complaintForm" class="complaint-form">
+          <div class="form-group">
+            <label for="studentName">Your Name</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="issueType">Issue Type</label>
+            <select id="issueType" required>
+              <option value="">Select issue type</option>
+              <option value="hostel">Hostel Problem</option>
+              <option value="internet">Internet / Wi-Fi Issue</option>
+              <option value="classroom">Classroom Problem</option>
+              <option value="fees">Fee Related</option>
+              <option value="faculty">Faculty Related</option>
+              <option value="library">Library Issue</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" placeholder="Describe your complaint in detail..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Submit Complaint</button>
+        </form>
+        <div class="complaint-info">
+          <div class="info-card">
+            <div class="info-icon">🏠</div>
+            <h4>Hostel</h4>
+            <p>Room, mess, maintenance</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🌐</div>
+            <h4>Internet</h4>
+            <p>Wi-Fi, network issues</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🏫</div>
+            <h4>Classroom</h4>
+            <p>AC, projector, seating</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">📖</div>
+            <h4>Library</h4>
+            <p>Books, timings, access</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to explore your data?</h2>
+      <p>Launch the AI Chatbot and get instant analytics with charts</p>
+      <a href="chatbot.html" class="btn btn-primary btn-lg">🤖 Open CampusIQ Chatbot</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="brand-icon">🎓</span>
+        <span>CampusIQ</span>
+      </div>
+      <p>© 2026 University Analytics Portal — Built with ❤️</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="chatbot.html">Chatbot</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span class="toast-text">Complaint submitted successfully!</span>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

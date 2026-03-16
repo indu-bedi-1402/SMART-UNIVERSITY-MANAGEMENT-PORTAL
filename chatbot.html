@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusIQ — University Analytics Chatbot</title>
+  <meta name="description" content="AI-powered analytics chatbot for university senior management — query student data, fees, courses, attendance and more using natural language.">
+  <link rel="stylesheet" href="chatbot.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-container">
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="back-link">← Back to Portal</a>
+
+      <div class="sidebar-brand">
+        <div class="logo-icon">🎓</div>
+        <div>
+          <h1>CampusIQ</h1>
+          <p>Analytics Assistant</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Quick Questions</h3>
+        <div class="suggestion-chips">
+          <button class="chip" data-query="How many students have not paid full fees?">
+            <span class="chip-icon">💰</span> Unpaid fees status
+          </button>
+          <button class="chip" data-query="What's the maximum scholarship given?">
+            <span class="chip-icon">🏆</span> Max scholarship
+          </button>
+          <button class="chip" data-query="How many students come from far?">
+            <span class="chip-icon">🗺️</span> Distant students
+          </button>
+          <button class="chip" data-query="What is the % of urban vs rural students?">
+            <span class="chip-icon">🏙️</span> Urban vs Rural
+          </button>
+          <button class="chip" data-query="Which courses are in most demand?">
+            <span class="chip-icon">🔥</span> Most demand courses
+          </button>
+          <button class="chip" data-query="Which courses are in least demand?">
+            <span class="chip-icon">📉</span> Least demand courses
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>More Analytics</h3>
+        <div class="suggestion-chips">
+          <button class="chip" data-query="Show me the gender ratio">
+            <span class="chip-icon">👫</span> Gender ratio
+          </button>
+          <button class="chip" data-query="Show overall attendance">
+            <span class="chip-icon">📊</span> Attendance overview
+          </button>
+          <button class="chip" data-query="Show application status">
+            <span class="chip-icon">📝</span> Application stats
+          </button>
+          <button class="chip" data-query="Give me a university summary">
+            <span class="chip-icon">🏫</span> University dashboard
+          </button>
+          <button class="chip" data-query="Show state wise distribution">
+            <span class="chip-icon">📍</span> State-wise students
+          </button>
+          <button class="chip" data-query="Show fee collection stats">
+            <span class="chip-icon">💵</span> Fee collection
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-stats">
+        <p>
+          <span class="stat-value" id="sidebarStudentCount">—</span> students •
+          <span class="stat-value" id="sidebarCourseCount">—</span> courses<br>
+          Powered by <span class="stat-value">CampusIQ AI</span>
+        </p>
+      </div>
+    </aside>
+
+    <!-- ── Chat Area ── -->
+    <main class="chat-area">
+
+      <div class="chat-header">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        <div class="status-dot"></div>
+        <div>
+          <h2>CampusIQ Analytics</h2>
+          <span>Ask anything about university data</span>
+        </div>
+      </div>
+
+      <div class="messages-container" id="messagesContainer">
+        <div class="welcome-message" id="welcomeMessage">
+          <div class="welcome-icon">🤖</div>
+          <h2>Welcome to CampusIQ!</h2>
+          <p>I'm your university analytics assistant. Ask me any question about students, fees, courses, attendance, or applications — and I'll give you answers with charts!</p>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <input type="text" id="chatInput" placeholder="Ask me about university analytics..." autocomplete="off">
+          <button class="send-btn" id="sendBtn" title="Send message">➤</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="database.js"></script>
+  <script src="queryEngine.js"></script>
+  <script src="chatbot-app.js"></script>
+</body>
+</html>
